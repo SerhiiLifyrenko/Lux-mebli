@@ -5,6 +5,7 @@ import Services from '../components/Services';
 import VideoCarousel from '../components/VideoCarousel';
 import Team from '../components/Team';
 import Testimonials from '../components/Testimonials';
+import Works from '../components/Works';
 import RenovationTiming from '../components/RenovationTiming';
 import FAQ from '../components/FAQ';
 import ContactForm from '../components/ContactForm';
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <VideoCarousel />
       <PainPoints />
+      <Works limit={6} />
       <Testimonials />
       <Services />
       <Team />
