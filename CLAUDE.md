@@ -38,16 +38,18 @@
 Вирішено: Instagram для сайту — @lux_kitchen__ (https://www.instagram.com/lux_kitchen__), а не @luxmebli_zakaz.
 
 ## Стек
-React 19 + Vite 7 + Tailwind 4 (через `@tailwindcss/vite`), react-router-dom 7, framer-motion, lucide-react (іконки), react-compare-slider (до/після).
+React 19 + Vite 7 + Tailwind 4 (через `@tailwindcss/vite`), react-router-dom 7, framer-motion, lucide-react (іконки), react-compare-slider (зараз не використовується — фейкові «до/після» прибрано 29.11).
 Команди: `npm run dev`, `npm run build`, `npm run lint`. Публікація — Vercel, автоматично після злиття в `main`; на кожен PR Vercel робить Preview.
 
 ## Структура
 - `src/App.jsx` — маршрути + шапка (`Header`) + липка панель на телефоні (`MobileContactBar`) + футер з контактами (спільні для всіх сторінок)
 - `src/data/contacts.js` — телефон, Viber, Telegram, Instagram; міняти контакти лише тут
 - `src/lib/pixel.js` — відправка подій Meta Pixel (`Contact` при кліку на телефон/месенджер)
-- `src/pages/Home.jsx` — головна, збирає блоки по порядку: Hero → VideoCarousel (рілси) → PainPoints («Знайомо?») → Testimonials (скріни відгуків) → Services → Team → RenovationTiming («Ремонт ще йде?») → FAQ → ContactForm — текстові блоки чергуються з відео/фото (Сергій 26.11). Тексти PainPoints/RenovationTiming/FAQ — лише підтверджені факти; оплату й строк гарантії поки не писати (Сергій 25.11)
+- `src/pages/Home.jsx` — головна, збирає блоки по порядку: Hero → VideoCarousel (рілси) → PainPoints («Знайомо?») → Works («Наші роботи», 6 карток + «Показати всі») → Testimonials (скріни відгуків) → Services → Team → RenovationTiming («Ремонт ще йде?») → FAQ → ContactForm — текстові блоки чергуються з відео/фото (Сергій 26.11). Тексти PainPoints/RenovationTiming/FAQ — лише підтверджені факти; оплату й строк гарантії поки не писати (Сергій 25.11)
 - `src/pages/Estimate.jsx` — `/estimate`, квіз розрахунку за зразком квізу Сергія в adsquiz (кроки — масив `STEPS` на початку файлу: що замовляють (кілька) → стиль → для кухні: форма, довжина, що важливо, бюджет → коли → контакти з вибором Viber/Telegram/WhatsApp/дзвінок; після заявки — бонус `/top30errors.pdf`). Картинки варіантів — `public/quiz/`, поле `image` у варіанті; без картинки варіант показується текстом
-- `src/pages/Portfolio.jsx` — `/portfolio`, роботи «до/після» (масив проєктів на початку файлу)
+- `src/pages/Portfolio.jsx` — `/portfolio`, усі роботи (той самий блок `Works` без обмеження)
+- `src/data/works.js` — роботи для `Works`: id, тип, кількість фото, опис з видимого на фото (лише для alt) і адреса-підпис на картці (адреси від Сергія 29.11, розставлені довільно на його прохання). Фото — `public/works/<id>/1..N.webp` (до 1600 px) + `cover.webp` (800 px). Справжні фото від Сергія 29.11.2026; цін/розмірів/матеріалів поки немає — не вигадувати
+- `src/components/Works.jsx` — фільтри за типом, квадратні картки як у квізі (2 колонки на телефоні) з типом і адресою, галерея на весь екран (по одному фото, свайп, «Назад» на телефоні закриває галерею), кнопка «Хочу схожу — порахувати» → `/estimate`
 - `src/components/*.jsx` — блоки головної; дані (тексти, відео, команда, відгуки) лежать масивами на початку кожного файлу
 - `src/index.css` — тема: `--color-primary #FFD60A` (яскраве золото, як у квізі), фон `#1A1A1A`, шрифти Playfair Display (заголовки) / Inter
 - `public/` — фото (jpg), відео (1–6.MP4, стиснені до 720p), прев'ю відео `public/posters/N.jpg`, PDF; посилання на них у коді як `/назва.ext`
