@@ -47,11 +47,11 @@ function Gallery({ work, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col" role="dialog" aria-modal="true" aria-label={work.title}>
+    <div className="fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col" role="dialog" aria-modal="true" aria-label={`${typeLabel[work.type]}, ${work.address}`}>
       <div className="flex items-start justify-between gap-4 px-4 md:px-8 pt-4 pb-3">
         <div className="min-w-0">
           <span className="text-[#FFD60A] text-xs font-semibold uppercase tracking-wider">{typeLabel[work.type]}</span>
-          <h3 className="text-white text-base md:text-xl font-serif leading-snug">{work.title}</h3>
+          <h3 className="text-white text-base md:text-xl leading-snug">{work.address}</h3>
         </div>
         <button type="button" onClick={() => onClose(true)} aria-label="Закрити"
           className="shrink-0 w-11 h-11 rounded-full border border-white/20 text-white flex items-center justify-center hover:border-[#FFD60A] hover:text-[#FFD60A] transition-colors">
@@ -168,20 +168,20 @@ export default function Works({ limit, showHeading = true }) {
           })}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-4 max-w-5xl mx-auto">
           {visible.map((w) => (
             <button key={w.id} type="button" onClick={() => openWork(w)}
               className="group text-left bg-[#111111] rounded-lg overflow-hidden border border-white/5 hover:border-[#FFD60A]/40 transition-colors">
-              <div className="relative aspect-[4/3] overflow-hidden bg-black">
+              <div className="relative aspect-square overflow-hidden bg-black">
                 <img src={workCover(w)} alt={w.title} loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <span className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 rounded bg-black/70 text-white text-xs">
                   <Images className="w-3.5 h-3.5" />{w.photos}
                 </span>
               </div>
-              <div className="p-3 md:p-5">
-                <span className="text-[#FFD60A] text-[11px] md:text-xs font-semibold uppercase tracking-wider">{typeLabel[w.type]}</span>
-                <h3 className="text-white text-sm md:text-lg font-serif leading-snug mt-1">{w.title}</h3>
+              <div className="px-3 py-2 md:px-4 md:py-3">
+                <span className="block text-[#FFD60A] text-[11px] md:text-xs font-semibold uppercase tracking-wider">{typeLabel[w.type]}</span>
+                <span className="block text-white text-sm md:text-base leading-snug mt-0.5">{w.address}</span>
               </div>
             </button>
           ))}
