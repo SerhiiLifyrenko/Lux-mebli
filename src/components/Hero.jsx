@@ -72,7 +72,7 @@ export default function Hero() {
             ['0 грн', 'доплат після підписання — ціна фіксована в договорі'],
             ['6–8 тижнів', 'від договору до монтажу, дата — в договорі'],
             ['Blum', 'уся фурнітура: ящики, петлі, підйомники'],
-            ['ФОП', 'офіційний договір і оплата на рахунок'],
+            ['Lux Kitchen', 'офіційний договір і оплата на рахунок'],
           ].map(([value, label]) => (
             <div key={value} className="flex flex-col items-center text-center">
               <span className="text-2xl md:text-3xl font-bold text-[#FFD60A] mb-2 font-serif">{value}</span>
