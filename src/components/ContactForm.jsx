@@ -18,8 +18,24 @@ export default function ContactForm() {
     e.preventDefault();
     setFormStatus('submitting');
     
-    const formData = new FormData(e.target);
-    formData.append("access_key", "86f06ba2-b236-4f25-b5ae-80a495fad8e6"); 
+    const form = new FormData(e.target);
+    const typeSelect = e.target.elements.type;
+    const typeLabel = typeSelect?.selectedOptions?.[0]?.text || form.get('type');
+
+    // Як у квізі: українська тема й відправник, поля латиницею, уся заявка — одним текстом
+    // (Web3Forms псує кириличні назви полів)
+    const formData = new FormData();
+    formData.append("access_key", "86f06ba2-b236-4f25-b5ae-80a495fad8e6");
+    formData.append("subject", `Нова заявка з сайту — ${typeLabel} — Lux Kitchen`);
+    formData.append("from_name", "Сайт Lux Kitchen");
+    formData.append("name", form.get('name'));
+    formData.append("phone", form.get('phone'));
+    formData.append("message", [
+      `Ім'я: ${form.get('name')}`,
+      `Телефон: ${form.get('phone')}`,
+      `Що замовляють: ${typeLabel}`,
+      'Звідки: форма внизу головної сторінки',
+    ].join('\n'));
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
