@@ -9,13 +9,13 @@ const pains = [
     icon: Images,
     title: 'На Pinterest — ідеально. У вашій кухні — не влазить',
     pain: 'Збережено сотні фото, але як це вмістити у ваші метри з трубою в куті — незрозуміло.',
-    answer: 'Підберу рішення під ваші розміри й стиль: з улюблених фото візьмемо те, що справді працюватиме у вашому приміщенні.',
+    answer: 'Підберемо рішення під ваші розміри й стиль: з улюблених фото візьмемо те, що справді працюватиме у вашому приміщенні.',
   },
   {
     icon: Construction,
     title: 'Будівельні «сюрпризи»',
     pain: 'Криві стіни, труби, розетка за духовкою — і кухня вже стає не так, як на картинці.',
-    answer: 'Після погодження бюджету — безкоштовний виїзд: заміряю на місці й врахую стіни, комунікації та вашу техніку ще до виготовлення.',
+    answer: 'Після погодження бюджету — безкоштовний виїзд: заміряємо на місці й врахуємо стіни, комунікації та вашу техніку ще до виготовлення.',
   },
   {
     icon: Receipt,
@@ -47,7 +47,7 @@ export default function PainPoints() {
               <h3 className="text-xl font-serif font-bold text-white mb-3 leading-snug">{title}</h3>
               <p className="text-gray-400 mb-5">{pain}</p>
               <p className="mt-auto text-gray-100 border-t border-white/10 pt-4">
-                <span className="text-[#FFD60A] font-medium">Як у мене: </span>{answer}
+                <span className="text-[#FFD60A] font-medium">Lux Kitchen: </span>{answer}
               </p>
             </motion.div>
           ))}
