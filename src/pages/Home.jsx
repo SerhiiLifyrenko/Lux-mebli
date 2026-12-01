@@ -15,11 +15,11 @@ export default function Home() {
     <>
       <Hero />
       <VideoCarousel />
+      <Team />
       <PainPoints />
       <Works limit={6} />
       <Testimonials />
       <Services />
-      <Team />
       <RenovationTiming />
       <FAQ />
       <ContactForm />
