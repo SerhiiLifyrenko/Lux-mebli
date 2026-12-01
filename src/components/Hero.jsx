@@ -1,6 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Check } from 'lucide-react';
+
+// Як клієнт заощаджує — лише підтверджені факти («02 Факти бізнесу»)
+const savings = [
+  'Техніку купуєте свою, де вигідніше, — ми її врізаємо',
+  'Під час ремонту підкажу, куди вивести розетки й воду, — без переробок',
+  'Замір безкоштовний, коли бюджет погоджено',
+];
 
 export default function Hero() {
   const containerVariants = {
@@ -24,7 +32,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-16 md:pt-24 md:pb-12">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-20 pb-16 md:pt-24 md:pb-12">
       {/* Background with overlay */}
       <motion.div 
         initial={{ scale: 1.1, opacity: 0 }}
@@ -42,17 +50,26 @@ export default function Hero() {
         animate="visible"
         className="relative z-10 container mx-auto px-4 md:px-6 flex flex-col items-center text-center"
       >
-        <motion.div variants={itemVariants} className="inline-block py-1 px-3 rounded-full bg-[#FFD60A]/20 border border-[#FFD60A]/30 text-[#FFD60A] text-sm font-medium mb-6 tracking-wide">
+        <motion.div variants={itemVariants} className="inline-block py-1 px-3 rounded-full bg-[#FFD60A]/20 border border-[#FFD60A]/30 text-[#FFD60A] text-sm font-medium mb-4 md:mb-6 tracking-wide">
           Тернопіль і область · меблі на замовлення
         </motion.div>
 
-        <motion.h1 variants={itemVariants} className="text-[2rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight font-serif max-w-5xl leading-tight">
-          Кухня під ваш бюджет — <span className="text-[#FFD60A]">з ціною, яка не зростає</span> після підписання
+        <motion.h1 variants={itemVariants} className="text-[1.85rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-5 tracking-tight font-serif max-w-5xl leading-tight">
+          Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Покажу, де заощадити без шкоди</span>
         </motion.h1>
 
-        <motion.p variants={itemVariants} className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl font-sans leading-relaxed">
-          Порахую вартість вашої кухні й покажу, де можна заощадити, не жертвуючи тим, чим ви користуєтеся щодня. Ціна й дата монтажу — в договорі.
+        <motion.p variants={itemVariants} className="text-base md:text-xl text-gray-300 mb-4 max-w-3xl font-sans leading-relaxed">
+          Порахую вашу кухню й покажу, де можна простіше, а де економити не варто — фурнітура Blum на всьому.
         </motion.p>
+
+        <motion.ul variants={itemVariants} className="mb-6 md:mb-8 max-w-xl w-full space-y-2 text-left">
+          {savings.map((item) => (
+            <li key={item} className="flex gap-3 text-base text-gray-300 leading-snug">
+              <Check className="w-5 h-5 text-[#FFD60A] shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </motion.ul>
 
         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
           <Link to="/estimate" className="bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,214,10,0.3)] text-center">
