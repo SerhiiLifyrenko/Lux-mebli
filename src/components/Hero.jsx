@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 // Як клієнт заощаджує — лише підтверджені факти («02 Факти бізнесу»)
 const savings = [
   'Техніку купуєте свою, де вигідніше, — ми її врізаємо',
-  'Під час ремонту підкажу, куди вивести розетки й воду, — без переробок',
+  'Під час ремонту підкажемо, куди вивести розетки й воду, — без переробок',
   'Замір безкоштовний, коли бюджет погоджено',
 ];
 
@@ -55,11 +55,11 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1 variants={itemVariants} className="text-[1.85rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-5 tracking-tight font-serif max-w-5xl leading-tight">
-          Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Покажу, де заощадити без шкоди</span>
+          Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Покажемо, де заощадити без шкоди</span>
         </motion.h1>
 
         <motion.p variants={itemVariants} className="text-base md:text-xl text-gray-300 mb-4 max-w-3xl font-sans leading-relaxed">
-          Порахую вашу кухню й покажу, де можна простіше, а де економити не варто — фурнітура Blum на всьому.
+          Виконаємо кухню, оптимальну під ваш бюджет, з фурнітурою Blum. Порадимо, де можна заощадити, а де не варто.
         </motion.p>
 
         <motion.ul variants={itemVariants} className="mb-6 md:mb-8 max-w-xl w-full space-y-2 text-left">
