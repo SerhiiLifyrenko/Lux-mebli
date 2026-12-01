@@ -46,11 +46,11 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1 variants={itemVariants} className="text-[1.85rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-5 tracking-tight font-serif max-w-5xl leading-tight">
-          Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Покажемо, де заощадити без шкоди</span>
+          Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Виконаємо кухню, оптимальну під ваш бюджет, з фурнітурою Blum</span>
         </motion.h1>
 
         <motion.p variants={itemVariants} className="text-xl md:text-2xl text-gray-200 mb-8 md:mb-10 max-w-3xl font-sans leading-relaxed">
-          Виконаємо кухню, оптимальну під ваш бюджет, з фурнітурою Blum. Порадимо, де можна заощадити, а де не варто.
+          Покажемо, де заощадити без шкоди. Якість гарантуємо. Строків дотримуємось.
         </motion.p>
 
 
