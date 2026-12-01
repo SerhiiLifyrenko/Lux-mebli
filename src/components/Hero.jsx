@@ -1,15 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
-
-// Як клієнт заощаджує — лише підтверджені факти («02 Факти бізнесу»)
-const savings = [
-  'Техніку купуєте свою, де вигідніше, — ми її врізаємо',
-  'Під час ремонту підкажемо, куди вивести розетки й воду, — без переробок',
-  'Замір безкоштовний, коли бюджет погоджено',
-];
-
 export default function Hero() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -58,18 +49,10 @@ export default function Hero() {
           Кухня виходить дорожчою, ніж планували? <span className="text-[#FFD60A]">Покажемо, де заощадити без шкоди</span>
         </motion.h1>
 
-        <motion.p variants={itemVariants} className="text-base md:text-xl text-gray-300 mb-4 max-w-3xl font-sans leading-relaxed">
+        <motion.p variants={itemVariants} className="text-xl md:text-2xl text-gray-200 mb-8 md:mb-10 max-w-3xl font-sans leading-relaxed">
           Виконаємо кухню, оптимальну під ваш бюджет, з фурнітурою Blum. Порадимо, де можна заощадити, а де не варто.
         </motion.p>
 
-        <motion.ul variants={itemVariants} className="mb-6 md:mb-8 max-w-xl w-full space-y-2 text-left">
-          {savings.map((item) => (
-            <li key={item} className="flex gap-3 text-base text-gray-300 leading-snug">
-              <Check className="w-5 h-5 text-[#FFD60A] shrink-0 mt-0.5" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </motion.ul>
 
         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
           <Link to="/estimate" className="bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,214,10,0.3)] text-center">
