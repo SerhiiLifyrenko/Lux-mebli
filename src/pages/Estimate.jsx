@@ -120,6 +120,15 @@ export default function Estimate() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [stepIndex]);
 
+  // після заявки — екран «Дякую» з самого верху (на телефоні сторінка лишалась прокрученою вниз)
+  useEffect(() => {
+    if (status !== 'success') return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // сховати клавіатуру
+    window.scrollTo(0, 0);
+    const t = setTimeout(() => window.scrollTo(0, 0), 300); // після того, як клавіатура сховається
+    return () => clearTimeout(t);
+  }, [status]);
+
   const visibleSteps = STEPS.filter((s) => !s.onlyIf || s.onlyIf(answers));
   const totalSteps = visibleSteps.length + 1; // + крок контактів
   const isContactStep = stepIndex >= visibleSteps.length;
