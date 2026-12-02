@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Images, Construction, Receipt } from 'lucide-react';
+import { Images, Construction } from 'lucide-react';
 
-// «Знайомо?» — три болі й відповідь на кожну. Лише підтверджені факти (див. «Факти бізнесу»).
+// «Знайомо?» — дві болі (третю, «Шок-ціна», прибрано 02.12 — дублювала блок «Що записуємо в договорі») й відповідь на кожну. Лише підтверджені факти (див. «Факти бізнесу»).
 const pains = [
   {
     icon: Images,
@@ -15,13 +15,7 @@ const pains = [
     icon: Construction,
     title: 'Будівельні «сюрпризи»',
     pain: 'Криві стіни, труби, розетка за духовкою — і кухня вже стає не так, як на картинці.',
-    answer: 'Після погодження бюджету — безкоштовний виїзд: заміряємо на місці й врахуємо стіни, комунікації та вашу техніку ще до виготовлення.',
-  },
-  {
-    icon: Receipt,
-    title: 'Шок-ціна після підписання',
-    pain: 'Назвали одну суму, а потім з’явилися доплати й нові терміни.',
-    answer: 'Ціна фіксується в договорі від ФОП — без доплат після підписання. Дата монтажу теж у договорі: 6 тижнів.',
+    answer: 'Заміряємо на місці й врахуємо стіни, комунікації та вашу техніку ще до виготовлення.',
   },
 ];
 
@@ -33,7 +27,7 @@ export default function PainPoints() {
         <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 max-w-3xl leading-tight">
           Три речі, які псують нерви під час замовлення кухні
         </h2>
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-2 gap-5">
           {pains.map(({ icon: Icon, title, pain, answer }, i) => (
             <motion.div
               key={title}

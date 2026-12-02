@@ -67,7 +67,7 @@ export default function Hero() {
           </Link>
         </motion.div>
         <motion.p variants={itemVariants} className="mt-3 md:mt-4 text-xs md:text-sm text-gray-400">
-          2 хвилини · відповідь у месенджер · бонус «Топ-30 помилок при виборі кухні»
+          Без дзвінків — відповідь у месенджер, якщо так зручніше · бонус «Топ-30 помилок при виборі кухні»
         </motion.p>
         </div>
         </div>

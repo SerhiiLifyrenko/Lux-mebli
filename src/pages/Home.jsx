@@ -10,7 +10,6 @@ import Works from '../components/Works';
 import StageFit from '../components/StageFit';
 import PriceFactors from '../components/PriceFactors';
 import Contract from '../components/Contract';
-import KeyFacts from '../components/KeyFacts';
 import QuizStart from '../components/QuizStart';
 import FAQ from '../components/FAQ';
 import ContactForm from '../components/ContactForm';
@@ -30,7 +29,6 @@ export default function Home() {
       <Myths />
       <PriceFactors />
       <StageFit />
-      <KeyFacts />
       <FAQ />
       <ContactForm />
     </>

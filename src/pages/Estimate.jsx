@@ -16,6 +16,18 @@ const isNotKitchen = (a) => Boolean(a.object) && !a.object.includes('Кухня'
 // tip — порада Сергія під кроком (фото + текст), лише підтверджені факти.
 const CONTACT_TIP = 'Відповім за 15–30 хвилин. Ціну й дату монтажу фіксуємо в договорі.';
 
+// Орієнтовна вилка ціни кухні — Сергій 02.12.2026: від 15 до 50 тис. грн за погонний метр (без техніки).
+const PRICE_PER_M = [15000, 50000];
+const LENGTH_M = { 'До 2 м': 2, '3 м': 3, '4 м': 4, '5 м': 5, '6 м і більше': 6 };
+const uah = (n) => n.toLocaleString('uk-UA').replace(/\u00a0|\u202f/g, ' ') + ' грн';
+function kitchenPriceRange(answers) {
+  if (!(answers.object || []).includes('Кухня')) return null;
+  const m = LENGTH_M[answers.length];
+  if (!m) return { label: 'Ваша кухня', text: `від ${uah(PRICE_PER_M[0])} до ${uah(PRICE_PER_M[1])} за погонний метр` };
+  if (answers.length === '6 м і більше') return { label: `Кухня ${answers.length}`, text: `від ${uah(m * PRICE_PER_M[0])}` };
+  return { label: `Кухня ${answers.length.toLowerCase()}`, text: `${uah(m * PRICE_PER_M[0]).replace(' грн', '')} – ${uah(m * PRICE_PER_M[1])}` };
+}
+
 const STEPS = [
   {
     key: 'object',
@@ -162,6 +174,7 @@ export default function Estimate() {
   const fmt = (v) => (Array.isArray(v) ? v.join(', ') : v);
 
   const back = () => setStepIndex((i) => Math.max(0, i - 1));
+  const priceRange = kitchenPriceRange(answers);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -181,6 +194,7 @@ export default function Estimate() {
       `Що замовляють: ${objects}`,
       ...visibleSteps.slice(1).filter((st) => answers[st.key]).map((st) => `${st.title} — ${fmt(answers[st.key])}`),
       `Коментар: ${form.get('comments') || '—'}`,
+      ...(priceRange ? [`Показана клієнту орієнтовна вилка: ${priceRange.label} — ${priceRange.text}`] : []),
     ];
     payload.append('name', form.get('name'));
     payload.append('phone', form.get('phone'));
@@ -224,6 +238,13 @@ export default function Estimate() {
                 ? 'Я подзвоню, щоб уточнити розміри, і підготую розрахунок вартості з варіантами, як вкластися у ваш бюджет.'
                 : `Напишу вам у ${channel}, уточню розміри й надішлю розрахунок вартості з варіантами, як вкластися у ваш бюджет.`}
             </p>
+            {priceRange && (
+              <div className="mb-6 rounded-xl border border-[#FFD60A]/50 bg-[#FFD60A]/[0.07] p-5 text-left">
+                <p className="text-sm text-gray-300 mb-1">Орієнтовна вартість · {priceRange.label}</p>
+                <p className="text-2xl md:text-3xl font-serif font-bold text-[#FFD60A] mb-2">{priceRange.text}</p>
+                <p className="text-sm text-gray-400">Без техніки. Залежить від фасадів, стільниці й наповнення — точну суму назву після уточнення деталей.</p>
+              </div>
+            )}
             <a href={BONUS_PDF} target="_blank" rel="noopener noreferrer" onClick={() => track('ViewContent', { content_name: 'bonus_top30' })}
               className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-lg mb-6">
               <Gift className="w-5 h-5" /> Завантажити бонус: Топ-30 помилок
@@ -294,6 +315,7 @@ export default function Estimate() {
                   <div>
                     <h1 className="text-2xl md:text-3xl font-serif font-semibold text-[#FFD60A] mb-2">Куди надіслати розрахунок?</h1>
                     <p className="text-base text-[#FFF1BF]">Порахую вартість і запропоную, як оптимізувати під ваш бюджет.</p>
+                    {priceRange && <p className="mt-2 text-sm text-[#FFD60A]">Після відправки одразу побачите орієнтовну вилку ціни вашої кухні.</p>}
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
