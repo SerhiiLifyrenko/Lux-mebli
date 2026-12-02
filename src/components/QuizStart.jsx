@@ -11,7 +11,7 @@ export default function QuizStart() {
   return (
     <section className="py-8 md:py-12 bg-[#111111] border-t border-white/5" id="quiz-start">
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-        <p className="text-sm text-[#FFD60A] font-medium mb-2">Розрахунок вартості · 2 хвилини</p>
+        <p className="text-sm text-[#FFD60A] font-medium mb-2">Пройдіть тест за 2 хв</p>
         <h2 className="text-2xl md:text-4xl font-bold font-serif text-white mb-2 leading-tight">Що плануєте замовити?</h2>
         <p className="text-gray-400 mb-6">Торкніться варіанту — продовжимо розрахунок.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3">

@@ -23,7 +23,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-start justify-center overflow-hidden pt-[4.5rem] pb-6 md:pt-24 md:pb-10">
+    <section className="relative flex items-start justify-center overflow-hidden pt-[4.5rem] pb-5 md:pt-24 md:pb-10">
       {/* Background with overlay */}
       <motion.div 
         initial={{ scale: 1.1, opacity: 0 }}
@@ -41,8 +41,8 @@ export default function Hero() {
         animate="visible"
         className="relative z-10 container mx-auto px-4 md:px-6 flex flex-col items-center text-center"
       >
-        {/* Перший екран — рівномірно на висоту екрана (Сергій 01.12) */}
-        <div className="w-full flex flex-col items-center justify-evenly gap-4 md:gap-6 min-h-[calc(100svh-9rem)] md:min-h-[calc(100svh-8rem)]">
+        {/* Перший екран — рівномірно на висоту екрана (Сергій 01.12), без порожнього місця під кнопками (Сергій 02.12) */}
+        <div className="w-full flex flex-col items-center justify-between gap-5 md:gap-6 pt-4 md:pt-6 min-h-[calc(100svh-10rem)] md:min-h-[calc(100svh-8rem)]">
         <motion.div variants={itemVariants} className="inline-block py-1 px-3 rounded-full bg-[#FFD60A]/20 border border-[#FFD60A]/30 text-[#FFD60A] text-xs md:text-sm font-medium tracking-wide">
           Тернопіль і область · меблі на замовлення
         </motion.div>
