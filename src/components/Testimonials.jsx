@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -85,7 +86,10 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <div className="text-center mt-8">
+        <div className="text-center mt-8 flex flex-col items-center gap-5">
+          <Link to="/estimate" className="inline-block bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors">
+            Хочу так само — порахувати
+          </Link>
           <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#FFD60A] hover:text-white font-medium transition-colors">
             Усі відгуки в нашому Instagram →
           </a>

@@ -76,7 +76,7 @@ export default function Hero() {
         <motion.div variants={itemVariants} className="mt-10 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-5xl border-t border-white/10 pt-8">
           {[
             ['0 грн', 'доплат після підписання — ціна фіксована в договорі'],
-            ['6–8 тижнів', 'від договору до монтажу, дата — в договорі'],
+            ['6 тижнів', 'від договору до монтажу, дата — в договорі'],
             ['Blum', 'уся фурнітура: ящики, петлі, підйомники'],
             ['Lux Kitchen', 'офіційний договір і оплата на рахунок'],
           ].map(([value, label]) => (
