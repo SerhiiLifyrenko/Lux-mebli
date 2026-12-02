@@ -35,8 +35,8 @@ export default function Team() {
             <div className="aspect-[3/4] overflow-hidden rounded-xl border border-white/10">
               <img
                 loading="lazy"
-                src="/owner/serhii.webp"
-                srcSet="/owner/serhii-600.webp 600w, /owner/serhii.webp 1200w"
+                src="/owner/serhii-v2.webp"
+                srcSet="/owner/serhii-v2-600.webp 600w, /owner/serhii-v2.webp 1200w"
                 sizes="(min-width: 768px) 448px, 90vw"
                 alt="Сергій — власник Lux Kitchen"
                 className="w-full h-full object-cover"

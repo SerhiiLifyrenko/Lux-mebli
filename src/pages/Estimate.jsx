@@ -273,7 +273,7 @@ export default function Estimate() {
               )}
               {(isContactStep ? CONTACT_TIP : step?.tip) && (
                 <div className="mt-4 flex items-start gap-3 rounded-xl border border-white/10 bg-black/40 p-3">
-                  <img src="/owner/serhii-avatar.webp" alt="Сергій" className="w-11 h-11 rounded-full object-cover shrink-0" />
+                  <img src="/owner/serhii-avatar-v2.webp" alt="Сергій" className="w-11 h-11 rounded-full object-cover shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs text-gray-400">Сергій · власник Lux Kitchen</p>
                     <p className="text-sm text-gray-100 leading-snug">{isContactStep ? CONTACT_TIP : step.tip}</p>
