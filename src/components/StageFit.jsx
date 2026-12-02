@@ -1,13 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Lightbulb, Hammer, Home, Plug, Droplets, Wind, Check, X, MessageCircle, Send } from 'lucide-react';
-import { contacts } from '../data/contacts';
-import { track } from '../lib/pixel';
+import { Lightbulb, Hammer, Home, Plug, Droplets, Wind, Check, X } from 'lucide-react';
+import SendFiles from './SendFiles';
 
 // «На якому ви етапі?» — 3 сценарії за етапом ремонту (замість окремого «Ремонт ще йде?»),
 // + «працюємо за проєктом дизайнера», «не беремося: ремонт старих меблів»,
-// + «надішліть фото або план у Viber / Telegram — підкажу безкоштовно». Усе погоджено Сергієм 02.12.2026.
+// + кнопка «Надіслати проєкт, заміри або фото» (SendFiles). Усе погоджено Сергієм 02.12.2026.
 const stages = [
   {
     icon: Lightbulb,
@@ -28,11 +27,9 @@ const stages = [
   {
     icon: Home,
     title: 'Ремонт закінчено',
-    text: 'Після погодження бюджету — безкоштовний замір: врахуємо криві стіни, труби й вашу техніку.',
+    text: 'Можна починати одразу: погодимо бюджет, заміряємо й узгодимо проєкт.',
   },
 ];
-
-const msgBtn = 'inline-flex items-center justify-center gap-2 border border-[#FFD60A] text-[#FFD60A] hover:bg-[#FFD60A] hover:text-[#1A1A1A] font-medium py-3 px-5 rounded-md transition-colors';
 
 export default function StageFit() {
   return (
@@ -80,22 +77,10 @@ export default function StageFit() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1A1A1A] p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8">
-          <div className="flex-1">
-            <p className="text-xl md:text-2xl font-serif font-bold text-white mb-1">Не хочете проходити квіз?</p>
-            <p className="text-gray-300">Надішліть фото або план кімнати у Viber чи Telegram — підкажу безкоштовно.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 lg:w-[320px]">
-            <a href={contacts.viberHref} onClick={() => track('Contact', { content_name: 'viber' })} className={msgBtn}>
-              <MessageCircle className="w-4 h-4" />Viber
-            </a>
-            <a href={contacts.telegramHref} onClick={() => track('Contact', { content_name: 'telegram' })}
-              target="_blank" rel="noopener noreferrer" className={msgBtn}>
-              <Send className="w-4 h-4" />Telegram
-            </a>
-          </div>
-          <Link to="/estimate" className="text-center bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-3 px-6 rounded-md transition-colors">
-            Пройти квіз — 2 хвилини
+        <SendFiles className="mb-4" />
+        <div className="text-center">
+          <Link to="/estimate" className="inline-block bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors">
+            Пройти тест — 2 хвилини
           </Link>
         </div>
       </div>

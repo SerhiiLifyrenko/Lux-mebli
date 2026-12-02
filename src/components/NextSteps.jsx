@@ -8,7 +8,7 @@ const steps = [
   { icon: ClipboardList, title: 'Заявка — 2 хвилини', text: 'Квіз на сайті або повідомлення у Viber / Telegram.' },
   { icon: MessageCircle, title: 'Відповідь за 15–30 хвилин', text: 'Уточнюємо деталі й ваш бюджет.' },
   { icon: Ruler, title: 'Безкоштовний замір', text: 'Після того, як попередньо погодимо бюджет.' },
-  { icon: FileSignature, title: 'Договір і монтаж', text: 'Ціна й дата монтажу — в договорі. Монтаж — через 6 тижнів.' },
+  { icon: FileSignature, title: 'Договір і монтаж', text: 'Монтаж — через 6 тижнів після підписання.' },
 ];
 
 export default function NextSteps() {

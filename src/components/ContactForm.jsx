@@ -93,7 +93,7 @@ export default function ContactForm() {
               Замовити консультацію
             </h2>
             <p className="text-gray-400 mb-8 max-w-sm">
-              Відповідаємо <span className="text-[#FFD60A]">за 15–30 хвилин</span>. Ваша ціна буде зафіксована у договорі.
+              Відповідаємо <span className="text-[#FFD60A]">за 15–30 хвилин</span>.
             </p>
             
             {formStatus === 'success' ? (

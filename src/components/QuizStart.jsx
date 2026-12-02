@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { OBJECT_OPTIONS } from '../data/quiz';
+import SendFiles from './SendFiles';
 
 // Перше питання квізу прямо на головній (ідея з аналізу конкурента, Сергій 02.12.2026):
 // дотик на варіант → /estimate з уже обраною відповіддю, квіз продовжується з 2-го кроку.
@@ -28,6 +29,7 @@ export default function QuizStart() {
             </button>
           ))}
         </div>
+        <SendFiles className="mt-4" />
       </div>
     </section>
   );
