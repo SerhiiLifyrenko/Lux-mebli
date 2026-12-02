@@ -21,8 +21,8 @@ export default function Home() {
       <QuizStart />
       <NextSteps />
       <Contract />
-      <VideoCarousel />
       <Team />
+      <VideoCarousel />
       <PainPoints />
       <Works limit={6} />
       <Testimonials />
