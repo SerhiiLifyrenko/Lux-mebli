@@ -7,7 +7,10 @@ import VideoCarousel from '../components/VideoCarousel';
 import Team from '../components/Team';
 import Testimonials from '../components/Testimonials';
 import Works from '../components/Works';
-import RenovationTiming from '../components/RenovationTiming';
+import StageFit from '../components/StageFit';
+import PriceFactors from '../components/PriceFactors';
+import Contract from '../components/Contract';
+import QuizStart from '../components/QuizStart';
 import FAQ from '../components/FAQ';
 import ContactForm from '../components/ContactForm';
 
@@ -15,13 +18,16 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <QuizStart />
       <VideoCarousel />
       <Team />
       <PainPoints />
       <Works limit={6} />
       <Testimonials />
       <Myths />
-      <RenovationTiming />
+      <PriceFactors />
+      <StageFit />
+      <Contract />
       <NextSteps />
       <FAQ />
       <ContactForm />

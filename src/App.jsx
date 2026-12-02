@@ -49,6 +49,7 @@ function App() {
                 </a>
               </div>
               <p className="flex items-center gap-2 text-sm mb-2"><MapPin className="w-4 h-4" />{contacts.area}</p>
+              <a href={contacts.officeMapHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm mb-2 hover:text-[#FFD60A]"><MapPin className="w-4 h-4" />Офіс: {contacts.officeAddress}</a>
               <p className="text-xs text-gray-500">© 2026 Lux Kitchen</p>
           </div>
         </footer>
