@@ -14,17 +14,17 @@ export default function QuizStart() {
         <p className="text-sm text-[#FFD60A] font-medium mb-2">Розрахунок вартості · 2 хвилини</p>
         <h2 className="text-2xl md:text-4xl font-bold font-serif text-white mb-2 leading-tight">Що плануєте замовити?</h2>
         <p className="text-gray-400 mb-6">Торкніться варіанту — продовжимо розрахунок.</p>
-        <div className="grid grid-cols-3 md:grid-cols-4 gap-2 md:gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3">
           {OBJECT_OPTIONS.map(({ label, image }, i) => (
             <button
               key={label}
               type="button"
               onClick={() => start(label)}
-              className={`text-left rounded-lg border border-white/10 bg-black/40 hover:border-[#FFD60A] overflow-hidden transition-colors ${i === OBJECT_OPTIONS.length - 1 ? 'col-span-3 md:col-span-1' : ''}`}
+              className={`text-left rounded-lg border border-white/10 bg-black/40 hover:border-[#FFD60A] overflow-hidden transition-colors ${i === OBJECT_OPTIONS.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}
             >
               <img src={image} alt="" loading="lazy"
-                className={`w-full object-cover ${i === OBJECT_OPTIONS.length - 1 ? 'aspect-[3/1] md:aspect-square' : 'aspect-square'}`} />
-              <span className="block px-2 py-1.5 md:px-3 md:py-2 text-xs md:text-sm text-[#FFD60A] leading-tight">{label}</span>
+                className={`w-full object-cover ${i === OBJECT_OPTIONS.length - 1 ? 'aspect-[2/1] md:aspect-square' : 'aspect-square'}`} />
+              <span className="block px-4 py-3 text-base text-[#FFD60A] leading-tight">{label}</span>
             </button>
           ))}
         </div>
