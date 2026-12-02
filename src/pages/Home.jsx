@@ -21,6 +21,7 @@ export default function Home() {
       <Hero />
       <Contract />
       <QuizStart />
+      <NextSteps />
       <VideoCarousel />
       <Team />
       <PainPoints />
@@ -30,7 +31,6 @@ export default function Home() {
       <PriceFactors />
       <StageFit />
       <KeyFacts />
-      <NextSteps />
       <FAQ />
       <ContactForm />
     </>
