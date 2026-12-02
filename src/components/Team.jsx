@@ -1,5 +1,5 @@
+import ConsultButton from './ConsultButton';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FileCheck, Wrench, Plug } from 'lucide-react';
 
@@ -61,12 +61,8 @@ export default function Team() {
               ))}
             </ul>
 
-            <Link
-              to="/estimate"
-              className="inline-block text-center bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors"
-            >
-              Порахувати вартість
-            </Link>
+            {/* «Замовити консультацію» посередині — натиск відкриває дзвінок / Viber / Telegram (Сергій 02.12) */}
+            <ConsultButton />
           </div>
         </div>
       </motion.div>

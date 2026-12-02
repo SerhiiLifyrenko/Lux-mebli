@@ -9,5 +9,7 @@ export const contacts = {
   area: 'Тернопіль і область',
   // Офіс — Сергій 02.12.2026
   officeAddress: 'м. Тернопіль, вул. Торговиця, 1В',
+  // маршрут до офісу (кнопка «Побудувати маршрут», Сергій 02.12)
+  officeRouteHref: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Тернопіль, вулиця Торговиця 1В'),
   officeMapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Тернопіль, вулиця Торговиця 1В'),
 };
