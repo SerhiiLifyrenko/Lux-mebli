@@ -133,7 +133,7 @@ export default function Works({ limit, showHeading = true }) {
   const chips = [{ id: 'all', label: 'Усі' }, ...workTypes];
 
   return (
-    <section id="works" className="py-12 md:py-16 bg-[#1A1A1A] border-t border-white/5">
+    <section id="works" className="py-8 md:py-12 bg-[#1A1A1A] border-t border-white/5">
       <div className="container mx-auto px-4 md:px-6">
         {showHeading && (
           <motion.div

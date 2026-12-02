@@ -19,9 +19,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Contract />
       <QuizStart />
       <NextSteps />
+      <Contract />
       <VideoCarousel />
       <Team />
       <PainPoints />

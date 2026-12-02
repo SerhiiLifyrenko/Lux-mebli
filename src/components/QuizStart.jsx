@@ -9,7 +9,7 @@ export default function QuizStart() {
   const start = (label) => navigate('/estimate', { state: { object: [label] } });
 
   return (
-    <section className="py-10 md:py-14 bg-[#111111] border-t border-white/5" id="quiz-start">
+    <section className="py-8 md:py-12 bg-[#111111] border-t border-white/5" id="quiz-start">
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
         <p className="text-sm text-[#FFD60A] font-medium mb-2">Розрахунок вартості · 2 хвилини</p>
         <h2 className="text-2xl md:text-4xl font-bold font-serif text-white mb-2 leading-tight">Що плануєте замовити?</h2>

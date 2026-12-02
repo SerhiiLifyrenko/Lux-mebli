@@ -36,9 +36,9 @@ const msgBtn = 'inline-flex items-center justify-center gap-2 border border-[#FF
 
 export default function StageFit() {
   return (
-    <section className="py-16 md:py-24 bg-[#111111] border-t border-white/5" id="renovation">
+    <section className="py-8 md:py-14 bg-[#111111] border-t border-white/5" id="renovation">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10 md:mb-14 leading-tight max-w-3xl">
+        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 leading-tight max-w-3xl">
           На якому ви етапі? <span className="text-[#FFD60A]">Для кожного — свій план</span>
         </h2>
 
@@ -71,7 +71,7 @@ export default function StageFit() {
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-3 mb-10">
+        <div className="grid sm:grid-cols-2 gap-3 mb-6">
           <p className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#1A1A1A] px-5 py-4 text-gray-200">
             <Check className="w-6 h-6 text-green-400 shrink-0" />Є проєкт від дизайнера — працюємо за ним.
           </p>

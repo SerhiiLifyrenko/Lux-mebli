@@ -13,12 +13,12 @@ const steps = [
 
 export default function NextSteps() {
   return (
-    <section className="py-16 md:py-24 bg-[#1A1A1A] border-t border-white/5" id="steps">
+    <section className="py-8 md:py-14 bg-[#1A1A1A] border-t border-white/5" id="steps">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10 md:mb-14 leading-tight">
+        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 leading-tight">
           Що буде <span className="text-[#FFD60A]">після заявки</span>
         </h2>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
           {steps.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="relative bg-[#111111] border border-white/10 rounded-xl p-5">
               <div className="flex items-center gap-3 mb-3">

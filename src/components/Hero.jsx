@@ -23,7 +23,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-start justify-center overflow-hidden pt-[4.5rem] pb-16 md:pt-24 md:pb-12">
+    <section className="relative min-h-[100svh] flex items-start justify-center overflow-hidden pt-[4.5rem] pb-6 md:pt-24 md:pb-10">
       {/* Background with overlay */}
       <motion.div 
         initial={{ scale: 1.1, opacity: 0 }}

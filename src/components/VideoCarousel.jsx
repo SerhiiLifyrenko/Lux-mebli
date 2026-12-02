@@ -33,14 +33,14 @@ export default function VideoCarousel() {
   };
 
   return (
-    <section className="pt-6 md:pt-8 pb-12 md:pb-16 bg-[#111111] relative border-t border-white/5 overflow-hidden" id="video-reviews">
+    <section className="pt-6 md:pt-8 pb-8 md:pb-12 bg-[#111111] relative border-t border-white/5 overflow-hidden" id="video-reviews">
       {/* Decorative radial gradients for luxury feel */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#FFD60A]/5 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-[#FFD60A]/5 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="container mx-auto px-4 md:px-6 relative">
         {/* Header (Centered) */}
-        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6 md:mb-10">
           <span className="inline-block py-1 px-3 rounded-full bg-[#FFD60A]/10 border border-[#FFD60A]/20 text-[#FFD60A] text-xs font-semibold uppercase tracking-wider mb-4">
             Живі огляди
           </span>

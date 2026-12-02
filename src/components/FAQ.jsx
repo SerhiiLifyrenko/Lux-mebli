@@ -19,7 +19,7 @@ const faq = [
 export default function FAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="py-16 md:py-24 bg-[#111111] border-t border-white/5" id="faq">
+    <section className="py-8 md:py-14 bg-[#111111] border-t border-white/5" id="faq">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
         <p className="text-xs uppercase tracking-[0.16em] text-[#FFD60A] mb-3">◆ Питання</p>
         <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10">Часті питання</h2>

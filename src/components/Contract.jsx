@@ -14,9 +14,9 @@ const items = [
 
 export default function Contract() {
   return (
-    <section className="py-16 md:py-24 bg-[#1A1A1A] border-t border-white/5" id="contract">
+    <section className="py-8 md:py-14 bg-[#1A1A1A] border-t border-white/5" id="contract">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10 md:mb-14 leading-tight max-w-3xl">
+        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 leading-tight max-w-3xl">
           Що записуємо в договорі — <span className="text-[#FFD60A]">до того, як ви платите</span>
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mb-8">

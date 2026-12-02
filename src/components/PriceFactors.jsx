@@ -16,12 +16,12 @@ const factors = [
 
 export default function PriceFactors() {
   return (
-    <section className="py-16 md:py-24 bg-[#1A1A1A] border-t border-white/5" id="price">
+    <section className="py-8 md:py-14 bg-[#1A1A1A] border-t border-white/5" id="price">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-4 leading-tight max-w-3xl">
           Від чого залежить ціна кухні — <span className="text-[#FFD60A]">і де заощадити</span>
         </h2>
-        <p className="text-gray-400 text-lg mb-10 md:mb-14">Техніка не входить у ціну — врізаємо вашу.</p>
+        <p className="text-gray-400 text-lg mb-6 md:mb-10">Техніка не входить у ціну — врізаємо вашу.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {factors.map(({ icon: Icon, title, price, save }, i) => (
             <motion.div
@@ -43,7 +43,7 @@ export default function PriceFactors() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-6 text-center">
           <Link to="/estimate" className="inline-block bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors">
             Порахувати з моїми розмірами
           </Link>

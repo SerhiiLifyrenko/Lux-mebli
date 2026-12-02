@@ -69,9 +69,9 @@ function Cta({ cta }) {
 
 export default function Myths() {
   return (
-    <section className="py-16 md:py-24 bg-[#111111] border-t border-white/5" id="myths">
+    <section className="py-8 md:py-14 bg-[#111111] border-t border-white/5" id="myths">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10 md:mb-14 max-w-3xl leading-tight">
+        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 max-w-3xl leading-tight">
           Просто про меблі на замовлення: <span className="text-[#FFD60A]">як є насправді</span>
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

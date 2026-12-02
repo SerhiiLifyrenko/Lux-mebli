@@ -12,9 +12,9 @@ const facts = [
 
 export default function KeyFacts() {
   return (
-    <section className="py-14 md:py-20 bg-[#1A1A1A] border-t border-white/5" id="facts">
+    <section className="py-8 md:py-14 bg-[#1A1A1A] border-t border-white/5" id="facts">
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6">
           {facts.map(([value, label]) => (
             <div key={value} className="flex flex-col items-center text-center">
               <span className="text-2xl md:text-3xl font-bold text-[#FFD60A] mb-2 font-serif">{value}</span>
