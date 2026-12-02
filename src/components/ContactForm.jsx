@@ -228,7 +228,7 @@ export default function ContactForm() {
                   «Ми не просто продаємо меблі, ми допомагаємо вам раціонально розподілити бюджет, щоб результат перевершив очікування.»
                 </p>
                 <div className="flex items-center gap-3">
-                  <img loading="lazy" src="/owner/serhii-avatar.webp" alt="Сергій" className="w-10 h-10 rounded-full object-cover" />
+                  <img loading="lazy" src="/owner/serhii-avatar-v2.webp" alt="Сергій" className="w-10 h-10 rounded-full object-cover" />
                   <div>
                     <h5 className="font-medium text-white text-sm">Сергій</h5>
                     <p className="text-xs text-[#FFD60A]">Власник Lux Kitchen</p>

@@ -1,5 +1,5 @@
+import ConsultButton from './ConsultButton';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FileCheck, Wrench, Plug } from 'lucide-react';
 
@@ -22,7 +22,7 @@ const points = [
 
 export default function Team() {
   return (
-    <section className="py-8 md:py-12 bg-[#1A1A1A] relative" id="team">
+    <section className="py-8 md:py-12 bg-[#111111] relative border-t border-white/5" id="team">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -35,8 +35,8 @@ export default function Team() {
             <div className="aspect-[3/4] overflow-hidden rounded-xl border border-white/10">
               <img
                 loading="lazy"
-                src="/owner/serhii.webp"
-                srcSet="/owner/serhii-600.webp 600w, /owner/serhii.webp 1200w"
+                src="/owner/serhii-v2.webp"
+                srcSet="/owner/serhii-v2-600.webp 600w, /owner/serhii-v2.webp 1200w"
                 sizes="(min-width: 768px) 448px, 90vw"
                 alt="Сергій — власник Lux Kitchen"
                 className="w-full h-full object-cover"
@@ -61,12 +61,8 @@ export default function Team() {
               ))}
             </ul>
 
-            <Link
-              to="/estimate"
-              className="inline-block text-center bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors"
-            >
-              Порахувати вартість
-            </Link>
+            {/* «Замовити консультацію» посередині — натиск відкриває дзвінок / Viber / Telegram (Сергій 02.12) */}
+            <ConsultButton />
           </div>
         </div>
       </motion.div>

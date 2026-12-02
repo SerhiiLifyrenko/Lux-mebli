@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Receipt, CalendarCheck, Layers, FileCheck2, MapPin } from 'lucide-react';
+import { Receipt, CalendarCheck, Layers, FileCheck2, MapPin, Navigation } from 'lucide-react';
+import { track } from '../lib/pixel';
 import { contacts } from '../data/contacts';
 
 // «Що записуємо в договорі» — Сергій 02.12.2026: ціна, дата, матеріали, затверджений проєкт. Офіс — Торговиця 1В (Сергій 02.12).
@@ -40,9 +40,11 @@ export default function Contract() {
             <MapPin className="w-6 h-6 text-[#FFD60A] shrink-0" />
             <span>Офіс: {contacts.officeAddress} <span className="text-[#FFD60A] whitespace-nowrap">· на карті →</span></span>
           </a>
-          <Link to="/estimate" className="text-center bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-3 px-6 rounded-md transition-colors">
-            Розрахувати вартість
-          </Link>
+          <a href={contacts.officeRouteHref} target="_blank" rel="noopener noreferrer"
+            onClick={() => track('Contact', { content_name: 'office_route' })}
+            className="inline-flex items-center justify-center gap-2 text-center bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-3 px-6 rounded-md transition-colors">
+            <Navigation className="w-5 h-5" />Побудувати маршрут
+          </a>
         </div>
       </div>
     </section>
