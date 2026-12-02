@@ -21,16 +21,16 @@ const pains = [
     icon: Receipt,
     title: 'Шок-ціна після підписання',
     pain: 'Назвали одну суму, а потім з’явилися доплати й нові терміни.',
-    answer: 'Ціна фіксується в договорі від ФОП — без доплат після підписання. Дата монтажу теж у договорі: 6–8 тижнів.',
+    answer: 'Ціна фіксується в договорі від ФОП — без доплат після підписання. Дата монтажу теж у договорі: 6 тижнів.',
   },
 ];
 
 export default function PainPoints() {
   return (
-    <section className="py-16 md:py-24 bg-[#111111] border-t border-white/5" id="pains">
+    <section className="py-8 md:py-14 bg-[#111111] border-t border-white/5" id="pains">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <p className="text-xs uppercase tracking-[0.16em] text-[#FFD60A] mb-3">◆ Знайомо?</p>
-        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-10 md:mb-14 max-w-3xl leading-tight">
+        <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6 md:mb-10 max-w-3xl leading-tight">
           Три речі, які псують нерви під час замовлення кухні
         </h2>
         <div className="grid md:grid-cols-3 gap-5">
@@ -52,7 +52,7 @@ export default function PainPoints() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-6 text-center">
           <Link to="/estimate" className="inline-block bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors">
             Розрахувати вартість моєї кухні
           </Link>

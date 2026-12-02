@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { track } from './lib/pixel';
 import Home from './pages/Home';
@@ -18,10 +18,25 @@ function PixelPageView() {
   return null;
 }
 
+// Кожен перехід між сторінками — з самого верху (було: квіз відкривався внизу після «Хочу схожу — порахувати»).
+// Знімаємо блокування прокрутки від галереї й прокручуємо одразу та ще раз після відмальовки (iOS Safari).
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+    const raf = requestAnimationFrame(() => window.scrollTo(0, 0));
+    const t = setTimeout(() => window.scrollTo(0, 0), 120);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <Router>
       <PixelPageView />
+      <ScrollToTop />
       <div className="min-h-screen bg-[#1A1A1A] text-white flex flex-col pb-16 md:pb-0">
         <Header />
         <Routes>
@@ -49,6 +64,7 @@ function App() {
                 </a>
               </div>
               <p className="flex items-center gap-2 text-sm mb-2"><MapPin className="w-4 h-4" />{contacts.area}</p>
+              <a href={contacts.officeMapHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm mb-2 hover:text-[#FFD60A]"><MapPin className="w-4 h-4" />Офіс: {contacts.officeAddress}</a>
               <p className="text-xs text-gray-500">© 2026 Lux Kitchen</p>
           </div>
         </footer>

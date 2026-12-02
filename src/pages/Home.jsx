@@ -1,12 +1,17 @@
 import React from 'react';
 import Hero from '../components/Hero';
 import PainPoints from '../components/PainPoints';
-import Services from '../components/Services';
+import Myths from '../components/Myths';
+import NextSteps from '../components/NextSteps';
 import VideoCarousel from '../components/VideoCarousel';
 import Team from '../components/Team';
 import Testimonials from '../components/Testimonials';
 import Works from '../components/Works';
-import RenovationTiming from '../components/RenovationTiming';
+import StageFit from '../components/StageFit';
+import PriceFactors from '../components/PriceFactors';
+import Contract from '../components/Contract';
+import KeyFacts from '../components/KeyFacts';
+import QuizStart from '../components/QuizStart';
 import FAQ from '../components/FAQ';
 import ContactForm from '../components/ContactForm';
 
@@ -14,13 +19,18 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <QuizStart />
+      <NextSteps />
+      <Contract />
       <VideoCarousel />
       <Team />
       <PainPoints />
       <Works limit={6} />
       <Testimonials />
-      <Services />
-      <RenovationTiming />
+      <Myths />
+      <PriceFactors />
+      <StageFit />
+      <KeyFacts />
       <FAQ />
       <ContactForm />
     </>

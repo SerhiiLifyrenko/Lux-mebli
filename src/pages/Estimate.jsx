@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Phone, Send, MessageCircle, Gift, Check } from 'lucide-react';
 import { track } from '../lib/pixel';
 import { contacts } from '../data/contacts';
+import { OBJECT_OPTIONS } from '../data/quiz';
 
 // Квіз розрахунку (за зразком квізу Сергія в adsquiz).
 // image — шлях до картинки в public/quiz/; якщо файлу ще немає (null), варіант показується текстом.
@@ -11,25 +12,23 @@ import { contacts } from '../data/contacts';
 const isKitchen = (a) => !a.object || a.object.includes('Кухня');
 const isNotKitchen = (a) => Boolean(a.object) && !a.object.includes('Кухня');
 
+
+// tip — порада Сергія під кроком (фото + текст), лише підтверджені факти.
+const CONTACT_TIP = 'Відповім за 15–30 хвилин. Ціну й дату монтажу фіксуємо в договорі.';
+
 const STEPS = [
   {
     key: 'object',
     title: 'Що плануєте замовити?',
     hint: 'Можна обрати кілька.',
     multi: true,
-    options: [
-      { label: 'Кухня', image: '/quiz/obj-kukhnia.jpg' },
-      { label: 'Шафа', image: '/quiz/obj-shafa.jpg' },
-      { label: 'Гардеробна', image: '/quiz/obj-garderob.jpg' },
-      { label: 'Вітальня', image: '/quiz/obj-vitalnia.jpg' },
-      { label: 'Спальня', image: '/quiz/obj-spalnia.jpg' },
-      { label: 'Дитяча', image: '/quiz/obj-dytiacha.jpg' },
-      { label: 'Комплексне меблювання', image: '/quiz/obj-kompleks.jpg' },
-    ],
+    tip: 'Заявки читаю сам — відповім за 15–30 хвилин.',
+    options: OBJECT_OPTIONS,
   },
   {
     key: 'style',
     title: 'Який стиль вам більше подобається?',
+    tip: 'Не знайшли свій стиль? Оберіть «Не визначились» — підберемо разом з ваших улюблених фото.',
     onlyIf: isKitchen,
     options: [
       { label: 'Класична', image: '/quiz/style-1.jpg' },
@@ -43,12 +42,14 @@ const STEPS = [
   {
     key: 'style',
     title: 'Який стиль інтер\'єру вам ближчий?',
+    tip: 'Не визначились? Підберемо разом з ваших улюблених фото.',
     onlyIf: isNotKitchen,
     options: ['Класичний', 'Сучасний, мінімалізм', 'Лофт', 'Скандинавський', 'Джапанді', 'Ще не визначились'].map((label) => ({ label })),
   },
   {
     key: 'shape',
     title: 'Оберіть форму кухні',
+    tip: 'Після погодження бюджету — безкоштовний замір: врахуємо стіни, труби й вашу техніку.',
     imageFit: 'contain',
     onlyIf: isKitchen,
     options: [
@@ -64,12 +65,14 @@ const STEPS = [
     key: 'length',
     title: 'Яка довжина кухні по стінах?',
     hint: 'Приблизно, сумарно по всіх стінах з меблями.',
+    tip: 'Не знаєте точно? Оберіть «Не знаю» — точні розміри візьмемо на замірі.',
     onlyIf: isKitchen,
     options: ['До 2 м', '3 м', '4 м', '5 м', '6 м і більше', 'Не знаю — потрібен замір'].map((label) => ({ label })),
   },
   {
     key: 'important',
     title: 'Що для вас найважливіше в новій кухні?',
+    tip: 'У кухнях — фурнітура Blum на всьому: ящики, петлі, підйомники.',
     hint: 'Можна обрати кілька.',
     multi: true,
     onlyIf: isKitchen,
@@ -78,6 +81,7 @@ const STEPS = [
   {
     key: 'budget',
     title: 'Який бюджет кухні для вас оптимальний?',
+    tip: 'Ціну фіксуємо в договорі — без доплат після підписання.',
     hint: 'Це не зобов\'язання. Бюджет потрібен, щоб я одразу запропонував, де можна оптимізувати.',
     onlyIf: isKitchen,
     options: ['До 100 тис. грн', '100–200 тис. грн', '201–250 тис. грн', '251–300 тис. грн', '301–400 тис. грн', 'Потрібна консультація'].map((label) => ({ label })),
@@ -85,7 +89,8 @@ const STEPS = [
   {
     key: 'timeline',
     title: 'Коли плануєте отримати меблі?',
-    hint: 'Від договору до монтажу — 6–8 тижнів, дата монтажу фіксується в договорі.',
+    tip: 'Ремонт ще йде? Саме час: підкажу, куди вивести розетки, воду й витяжку.',
+    hint: 'Від договору до монтажу — 6 тижнів, дата монтажу фіксується в договорі.',
     options: ['Якнайшвидше', 'Протягом 1–2 місяців', 'Протягом 3–4 місяців', 'Через 6+ місяців'].map((label) => ({ label })),
   },
 ];
@@ -100,8 +105,10 @@ const CHANNELS = [
 const BONUS_PDF = '/top30errors.pdf';
 
 export default function Estimate() {
-  const [answers, setAnswers] = useState({});
-  const [stepIndex, setStepIndex] = useState(0);
+  // старт з головної (блок QuizStart): перша відповідь уже обрана — одразу другий крок
+  const startObject = useLocation().state?.object;
+  const [answers, setAnswers] = useState(startObject ? { object: startObject } : {});
+  const [stepIndex, setStepIndex] = useState(startObject ? 1 : 0);
   const [channel, setChannel] = useState('Viber');
   const [status, setStatus] = useState('idle'); // idle, submitting, success, error
 
@@ -115,8 +122,10 @@ export default function Estimate() {
     track('ViewContent', { content_name: 'estimate_quiz' });
   }, []);
 
-  // при переході між кроками — на початок сторінки (важливо на телефоні)
+  // при переході між кроками — на початок сторінки (важливо на телефоні); при відкритті квізу — миттєво
+  const firstStep = useRef(true);
   useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; window.scrollTo(0, 0); return; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [stepIndex]);
 
@@ -133,7 +142,7 @@ export default function Estimate() {
   const totalSteps = visibleSteps.length + 1; // + крок контактів
   const isContactStep = stepIndex >= visibleSteps.length;
   const step = visibleSteps[stepIndex];
-  const progress = Math.round(((stepIndex + 1) / totalSteps) * 100);
+  const progress = Math.round((stepIndex / totalSteps) * 100); // скільки вже пройдено
 
   const choose = (value) => {
     if (step.multi) {
@@ -228,8 +237,11 @@ export default function Estimate() {
         ) : (
           <>
             <div className="mb-8">
-              <p className="text-xs uppercase tracking-[0.15em] text-[#FFD60A] mb-2">Розрахунок вартості · крок {stepIndex + 1} / {totalSteps}</p>
-              <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+              <div className="flex items-baseline justify-between gap-3 mb-2">
+                <p className="text-sm text-[#FFD60A] font-medium">Розрахунок пройдено на {progress}%</p>
+                <p className="text-xs text-gray-400 whitespace-nowrap">крок {stepIndex + 1} з {totalSteps}</p>
+              </div>
+              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                 <motion.div className="h-full bg-[#FFD60A]" animate={{ width: `${progress}%` }} transition={{ duration: 0.3 }} />
               </div>
               {stepIndex === 0 && (
@@ -237,6 +249,15 @@ export default function Estimate() {
                   <Gift className="w-4 h-4 text-[#FFD60A] shrink-0" />
                   Після відповідей — бонус: «Топ-30 помилок при виборі кухні» (PDF)
                 </p>
+              )}
+              {(isContactStep ? CONTACT_TIP : step?.tip) && (
+                <div className="mt-4 flex items-start gap-3 rounded-xl border border-white/10 bg-black/40 p-3">
+                  <img src="/owner/serhii-avatar.webp" alt="Сергій" className="w-11 h-11 rounded-full object-cover shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-gray-400">Сергій · власник Lux Kitchen</p>
+                    <p className="text-sm text-gray-100 leading-snug">{isContactStep ? CONTACT_TIP : step.tip}</p>
+                  </div>
+                </div>
               )}
             </div>
 

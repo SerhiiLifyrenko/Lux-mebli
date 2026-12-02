@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -34,14 +35,14 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="pt-12 md:pt-16 pb-12 md:pb-16 bg-[#111111] relative border-t border-white/5 overflow-hidden">
+    <section className="py-8 md:py-12 bg-[#111111] relative border-t border-white/5 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-10 md:mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 md:mb-10"
         >
           <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-6">
             Що пишуть <span className="text-[#FFD60A]">наші клієнти</span>
@@ -85,7 +86,10 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <div className="text-center mt-8">
+        <div className="text-center mt-8 flex flex-col items-center gap-5">
+          <Link to="/estimate" className="inline-block bg-[#FFD60A] hover:bg-[#E6C000] text-[#1A1A1A] font-medium py-4 px-8 rounded-md transition-colors">
+            Хочу так само — порахувати
+          </Link>
           <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#FFD60A] hover:text-white font-medium transition-colors">
             Усі відгуки в нашому Instagram →
           </a>

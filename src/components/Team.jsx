@@ -22,7 +22,7 @@ const points = [
 
 export default function Team() {
   return (
-    <section className="pt-12 md:pt-16 pb-12 md:pb-16 bg-[#1A1A1A] relative" id="team">
+    <section className="py-8 md:py-12 bg-[#1A1A1A] relative" id="team">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}

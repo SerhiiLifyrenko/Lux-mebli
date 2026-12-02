@@ -7,4 +7,7 @@ export const contacts = {
   instagramHref: 'https://www.instagram.com/lux_kitchen__',
   instagramHandle: '@lux_kitchen__',
   area: 'Тернопіль і область',
+  // Офіс — Сергій 02.12.2026
+  officeAddress: 'м. Тернопіль, вул. Торговиця, 1В',
+  officeMapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Тернопіль, вулиця Торговиця 1В'),
 };

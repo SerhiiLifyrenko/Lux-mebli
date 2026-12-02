@@ -77,7 +77,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-[#1A1A1A] relative border-t border-white/5" id="contact">
+    <section className="pt-8 md:pt-12 pb-10 md:pb-16 bg-[#1A1A1A] relative border-t border-white/5" id="contact">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-5xl mx-auto bg-[#111111] rounded-2xl border border-white/5 overflow-hidden shadow-2xl flex flex-col md:flex-row">
           
@@ -93,7 +93,7 @@ export default function ContactForm() {
               Замовити консультацію
             </h2>
             <p className="text-gray-400 mb-8 max-w-sm">
-              Ми підготуємо <span className="text-[#FFD60A]">3 варіанти бюджету</span> за 30 хвилин. Ваша ціна буде зафіксована у договорі.
+              Відповідаємо <span className="text-[#FFD60A]">за 15–30 хвилин</span>. Ваша ціна буде зафіксована у договорі.
             </p>
             
             {formStatus === 'success' ? (
