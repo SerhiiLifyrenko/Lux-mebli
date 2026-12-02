@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Phone, Send, MessageCircle, Gift, Check } from 'lucide-react';
@@ -122,8 +122,10 @@ export default function Estimate() {
     track('ViewContent', { content_name: 'estimate_quiz' });
   }, []);
 
-  // при переході між кроками — на початок сторінки (важливо на телефоні)
+  // при переході між кроками — на початок сторінки (важливо на телефоні); при відкритті квізу — миттєво
+  const firstStep = useRef(true);
   useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; window.scrollTo(0, 0); return; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [stepIndex]);
 
