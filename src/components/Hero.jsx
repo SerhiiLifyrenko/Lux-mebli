@@ -72,20 +72,7 @@ export default function Hero() {
         </div>
         </div>
 
-        {/* Аргументи — лише підтверджені факти (див. «Факти бізнесу») */}
-        <motion.div variants={itemVariants} className="mt-10 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-5xl border-t border-white/10 pt-8">
-          {[
-            ['0 грн', 'доплат після підписання — ціна фіксована в договорі'],
-            ['6 тижнів', 'від договору до монтажу, дата — в договорі'],
-            ['Blum', 'уся фурнітура: ящики, петлі, підйомники'],
-            ['Lux Kitchen', 'офіційний договір і оплата на рахунок'],
-          ].map(([value, label]) => (
-            <div key={value} className="flex flex-col items-center text-center">
-              <span className="text-2xl md:text-3xl font-bold text-[#FFD60A] mb-2 font-serif">{value}</span>
-              <span className="text-sm text-gray-400 max-w-[14rem]">{label}</span>
-            </div>
-          ))}
-        </motion.div>
+        {/* 4 аргументи перенесено в KeyFacts нижче на сторінці, а під першим екраном — блок «Що записуємо в договорі» (Сергій 02.12) */}
       </motion.div>
     </section>
   );
