@@ -53,13 +53,13 @@ const btn = 'inline-flex items-center justify-center gap-2 bg-[#FFD60A] hover:bg
 function Cta({ cta }) {
   if (cta === 'messengers') {
     return (
-      <div className="grid grid-cols-2 gap-2 text-sm leading-tight">
+      <div className="grid grid-cols-2 gap-2">
         <a href={contacts.viberHref} onClick={() => track('Contact', { content_name: 'viber' })} className={btn}>
-          <MessageCircle className="w-4 h-4 shrink-0" />Написати у Viber
+          <MessageCircle className="w-4 h-4" />Viber
         </a>
         <a href={contacts.telegramHref} onClick={() => track('Contact', { content_name: 'telegram' })}
           target="_blank" rel="noopener noreferrer" className={btn}>
-          <Send className="w-4 h-4 shrink-0" />Написати в Telegram
+          <Send className="w-4 h-4" />Telegram
         </a>
       </div>
     );

@@ -11,8 +11,6 @@ export default function ConsultButton({ className = '' }) {
   return (
     <div className={`flex justify-center ${className}`}>
       {open ? (
-        <div className="w-full max-w-sm">
-        <p className="text-center text-white font-medium mb-3">Напишіть або подзвоніть — відповідаю сам за 15–30 хвилин</p>
         <div className="grid grid-cols-3 gap-2 w-full max-w-sm">
           <a href={contacts.phoneHref} onClick={() => track('Contact', { content_name: 'consult_phone' })} className={opt}>
             <Phone className="w-5 h-5" />Дзвінок
@@ -24,7 +22,6 @@ export default function ConsultButton({ className = '' }) {
             target="_blank" rel="noopener noreferrer" className={opt}>
             <Send className="w-5 h-5" />Telegram
           </a>
-        </div>
         </div>
       ) : (
         <button type="button" onClick={() => setOpen(true)}
