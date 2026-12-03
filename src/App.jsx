@@ -54,10 +54,10 @@ function App() {
                   <Phone className="w-4 h-4 text-[#FFD60A]" />{contacts.phoneDisplay}
                 </a>
                 <a href={contacts.viberHref} className="flex items-center gap-2 hover:text-[#FFD60A] transition-colors">
-                  <MessageCircle className="w-4 h-4" />Viber
+                  <MessageCircle className="w-4 h-4" />Написати у Viber
                 </a>
                 <a href={contacts.telegramHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#FFD60A] transition-colors">
-                  <Send className="w-4 h-4" />Telegram
+                  <Send className="w-4 h-4" />Написати в Telegram
                 </a>
                 <a href={contacts.instagramHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#FFD60A] transition-colors">
                   <Instagram className="w-4 h-4" />{contacts.instagramHandle}

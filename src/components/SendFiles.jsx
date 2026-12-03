@@ -8,7 +8,7 @@ import { track } from '../lib/pixel';
 export default function SendFiles({ className = '' }) {
   const [open, setOpen] = useState(false);
   const go = (name) => track('Contact', { content_name: `send_files_${name}` });
-  const btn = 'inline-flex items-center justify-center gap-2 border border-[#FFD60A] text-[#FFD60A] hover:bg-[#FFD60A] hover:text-[#1A1A1A] font-medium py-3 px-5 rounded-md transition-colors';
+  const btn = 'inline-flex items-center justify-center gap-2 border border-[#FFD60A] text-[#FFD60A] hover:bg-[#FFD60A] hover:text-[#1A1A1A] font-medium py-3 px-3 rounded-md transition-colors text-sm text-center leading-tight';
 
   return (
     <div className={`rounded-2xl border border-white/10 bg-[#1A1A1A] p-5 md:p-6 ${className}`}>
@@ -17,10 +17,10 @@ export default function SendFiles({ className = '' }) {
       {open ? (
         <div className="grid grid-cols-2 gap-2 sm:max-w-sm">
           <a href={contacts.viberHref} onClick={() => go('viber')} className={btn}>
-            <MessageCircle className="w-4 h-4" />Viber
+            <MessageCircle className="w-4 h-4 shrink-0" />Надіслати у Viber
           </a>
           <a href={contacts.telegramHref} onClick={() => go('telegram')} target="_blank" rel="noopener noreferrer" className={btn}>
-            <Send className="w-4 h-4" />Telegram
+            <Send className="w-4 h-4 shrink-0" />Надіслати в Telegram
           </a>
         </div>
       ) : (
